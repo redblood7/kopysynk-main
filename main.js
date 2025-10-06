@@ -239,14 +239,21 @@ document.addEventListener('DOMContentLoaded', () => {
             clearInterval(qrCodeTimer);
         }
 
-        let timeLeft = 40;
-        qrTimerContainer.textContent = `QR code expires in ${timeLeft}s`;
+        let timeLeft = 180; // 3 minutes in seconds
+        
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            qrTimerContainer.textContent = `QR code expires in ${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        updateTimerDisplay();
 
         qrCodeTimer = setInterval(() => {
             timeLeft--;
-            qrTimerContainer.textContent = `QR code expires in ${timeLeft}s`;
+            updateTimerDisplay();
 
-            if (timeLeft === 20) {
+            if (timeLeft === 80) { // 1 minute 20 seconds
                 sessionStorage.removeItem('walletAddAmount');
                 window.location.href = 'payment-successful.html';
             }

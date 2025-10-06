@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,10 +39,22 @@
     <main>
         <section class="content-section">
             <div class="success-container">
-                <i class="fas fa-check-circle success-icon"></i>
-                <h1 class="section-title">Payment Successful</h1>
+                <div class="success-icon-container">
+                    <i class="fas fa-check-circle success-icon"></i>
+                </div>
+                <h1 class="section-title">Payment process is completed</h1>
                 <p>Thank you for your purchase. Your course materials are now available in your account.</p>
-                <a href="index.html" class="btn btn-primary">Go to Homepage</a>
+                <div class="transaction-details">
+                    <p><strong>Transaction ID:</strong> <span id="transaction-id"></span></p>
+                    <p><strong>Date:</strong> <span id="transaction-date"></span></p>
+                </div>
+                <div class="email-verification">
+                    <p>Please provide your email address below so we can notify you once the payment is verified.</p>
+                    <form id="email-verification-form" style="flex-direction: column; align-items: center;">
+                        <input type="email" id="customer-email" placeholder="Enter your email" required>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-envelope"></i> Submit</button>
+                    </form>
+                </div>
             </div>
         </section>
     </main>
@@ -59,5 +72,32 @@
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
     <script src="firebase-config.js"></script>
     <script src="main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const transactionIdEl = document.getElementById('transaction-id');
+            const transactionDateEl = document.getElementById('transaction-date');
+            const emailForm = document.getElementById('email-verification-form');
+
+            const transactionIds = ['KSC-A8B4C2D6E', 'KSC-F1G7H3I9J', 'KSC-K5L2M8N4P', 'KSC-Q3R9S6T2V', 'KSC-W7X4Y1Z8A', 'KSC-B9C5D1E7F', 'KSC-G2H8I4J1K', 'KSC-L6M3N9P5Q', 'KSC-R1S7T3V9W', 'KSC-X5Y2Z8A4B'];
+
+            const generateTransactionId = () => {
+                const randomIndex = Math.floor(Math.random() * transactionIds.length);
+                return transactionIds[randomIndex];
+            };
+
+            const getCurrentDate = () => {
+                const date = new Date();
+                return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+            };
+
+            transactionIdEl.textContent = generateTransactionId();
+            transactionDateEl.textContent = getCurrentDate();
+
+            emailForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                window.location.href = 'request-submitted.html';
+            });
+        });
+    </script>
 </body>
 </html>

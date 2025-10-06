@@ -57,11 +57,17 @@
                 <p id="wallet-balance-amount">₹0.00</p>
             </div>
 
+            <div class="wallet-perks-card">
+                <h3><i class="fas fa-tags"></i> Wallet Perks</h3>
+                <p>Enjoy a <strong>10% discount</strong> on all course purchases when you pay using your Kopysynk Wallet!</p>
+            </div>
+
             <div class="wallet-actions-card">
                 <h2>Add Money to Your Wallet</h2>
                 <div class="add-money-form">
                     <input type="number" id="amount-to-add" placeholder="Enter amount in ₹" min="1" step="1">
-                    <a href="payment.html" id="add-money-btn" class="btn btn-primary">Add Money</a>
+                     <div id="wallet-error-message" class="error-message" style="color: #ff6464; margin-top: 1rem; display: none;"></div>
+                    <a href="#" id="add-money-btn" class="btn btn-primary">Add Money</a>
                 </div>
             </div>
         </section>

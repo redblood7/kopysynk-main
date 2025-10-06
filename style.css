@@ -632,6 +632,53 @@ body {
     max-width: 500px;
 }
 
+.transaction-details {
+    background-color: var(--primary-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2.5rem;
+    text-align: left;
+    width: 100%;
+    max-width: 400px;
+}
+
+.transaction-details p {
+    font-size: 1rem;
+    color: var(--primary-text);
+    margin-bottom: 0.5rem;
+}
+
+.transaction-details p strong {
+    color: var(--primary-accent);
+}
+
+.email-verification {
+    width: 100%;
+    max-width: 450px;
+}
+
+#email-verification-form {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+#customer-email {
+    flex-grow: 1;
+    padding: 0.75rem;
+    background-color: var(--primary-bg);
+    border: 1px solid var(--primary-accent);
+    color: var(--primary-text);
+    border-radius: 4px;
+    font-family: var(--font-primary);
+    font-size: 1rem;
+}
+
+#customer-email:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--primary-accent);
+}
+
 
 .main-footer {
     background-color: var(--secondary-bg);
@@ -662,15 +709,12 @@ body {
     padding: 4rem 2rem;
 }
 
-.wallet-balance-card, .wallet-actions-card {
+.wallet-balance-card, .wallet-actions-card, .wallet-perks-card {
     background-color: var(--secondary-bg);
     padding: 2.5rem;
     border-radius: 8px;
     box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
     text-align: center;
-}
-
-.wallet-balance-card {
     margin-bottom: 2rem;
 }
 
@@ -685,6 +729,32 @@ body {
     font-size: 3rem;
     font-weight: 700;
     color: var(--primary-accent);
+}
+
+.wallet-perks-card {
+    border: 1px solid var(--primary-accent);
+}
+
+.wallet-perks-card h3 {
+    font-family: var(--font-secondary);
+    font-size: 1.5rem;
+    color: var(--heading-text);
+    margin-bottom: 1rem;
+}
+
+.wallet-perks-card h3 .fas {
+    color: var(--primary-accent);
+    margin-right: 0.5rem;
+}
+
+.wallet-perks-card p {
+    font-size: 1.1rem;
+    color: var(--secondary-text);
+}
+
+.wallet-perks-card p strong {
+    color: var(--primary-accent);
+    font-weight: 700;
 }
 
 .wallet-actions-card h2 {
@@ -807,7 +877,7 @@ body {
         padding: 2rem 1rem;
     }
 
-    .wallet-balance-card, .wallet-actions-card {
+    .wallet-balance-card, .wallet-actions-card, .wallet-perks-card {
         padding: 2rem;
     }
 
@@ -823,6 +893,9 @@ body {
 }
 
 @media (max-width: 480px) {
+    #email-verification-form {
+        flex-direction: column;
+    }
     .auth-container {
         margin: 2rem auto;
         padding: 2rem;

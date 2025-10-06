@@ -177,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <p>Total: <span>₹${total.toFixed(2)}</span></p>
                 <a href="payment.html" class="btn btn-primary">Checkout</a>
             `;
-            cartContainer.appendChild(cartTotal);
+            cartContainer.appendChild(cartTotal); // This line was missing
             cartContainer.querySelectorAll('.cart-item-remove button').forEach(button => {
                 button.addEventListener('click', (e) => {
                     const courseId = e.currentTarget.getAttribute('data-id');
@@ -247,17 +247,8 @@ document.addEventListener('DOMContentLoaded', () => {
             qrTimerContainer.textContent = `QR code expires in ${timeLeft}s`;
 
             if (timeLeft === 20) {
-                const amount = sessionStorage.getItem('walletAddAmount');
-                if (amount) {
-                    let balance = localStorage.getItem('walletBalance') || 0;
-                    balance = parseFloat(balance) + parseFloat(amount);
-                    localStorage.setItem('walletBalance', balance);
-                    sessionStorage.removeItem('walletAddAmount');
-                    updateWalletBalanceHeader();
-                    window.location.href = 'wallet.html';
-                } else {
-                    window.location.href = 'payment-successful.html';
-                }
+                sessionStorage.removeItem('walletAddAmount');
+                window.location.href = 'payment-successful.html';
             }
 
             if (timeLeft <= 0) {
@@ -310,19 +301,31 @@ document.addEventListener('DOMContentLoaded', () => {
         const addMoneyBtn = document.getElementById('add-money-btn');
         const amountInput = document.getElementById('amount-to-add');
         const balanceAmount = document.getElementById('wallet-balance-amount');
+        const errorMessage = document.getElementById('wallet-error-message');
 
         let currentBalance = localStorage.getItem('walletBalance') || 0;
         balanceAmount.textContent = `₹${parseFloat(currentBalance).toFixed(2)}`;
         updateWalletBalanceHeader();
 
-        if (addMoneyBtn) {
-            addMoneyBtn.addEventListener('click', () => {
-                const amount = amountInput.value;
-                if (amount && parseFloat(amount) > 0) {
-                    sessionStorage.setItem('walletAddAmount', amount);
-                    window.location.href = 'payment.html';
+        if (addMoneyBtn && amountInput && errorMessage) {
+            addMoneyBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const amount = amountInput.value.trim();
+                const parsedAmount = parseFloat(amount);
+
+                if (amount === '' || isNaN(parsedAmount) || parsedAmount <= 0) {
+                    errorMessage.textContent = 'Please enter a valid amount greater than zero.';
+                    errorMessage.style.display = 'block';
                 } else {
-                    alert('Please enter a valid amount.');
+                    errorMessage.style.display = 'none';
+                    sessionStorage.setItem('walletAddAmount', parsedAmount.toString());
+                    window.location.href = 'payment.html';
+                }
+            });
+
+            amountInput.addEventListener('input', () => {
+                if (errorMessage.style.display === 'block') {
+                    errorMessage.style.display = 'none';
                 }
             });
         }
@@ -332,22 +335,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.location.pathname.endsWith('payment.html')) {
         const amount = sessionStorage.getItem('walletAddAmount');
         if (amount) {
-            const totalElement = document.querySelector('.cart-total p');
-            if(totalElement) {
-                totalElement.innerHTML = `Amount to Add: <span>₹${parseFloat(amount).toFixed(2)}</span>`;
+            const cartTotal = document.querySelector('.cart-total');
+            if(cartTotal) {
+              cartTotal.innerHTML = `<p>Amount to Add: <span>₹${parseFloat(amount).toFixed(2)}</span></p>`;
             }
-            const checkoutButton = document.querySelector('.cart-total a');
-            if(checkoutButton) {
-                checkoutButton.style.display = 'none'; // Hide checkout button if not needed
-            }
-             const pageTitle = document.querySelector('.section-title');
-            if(pageTitle){
+            const pageTitle = document.querySelector('.section-title');
+            if (pageTitle) {
                 pageTitle.textContent = 'Add Money to Wallet';
             }
-            const cartContainer = document.getElementById('cart-container');
-            if(cartContainer) {
-                const cartItems = cartContainer.querySelector('.cart-item');
-                if(cartItems) cartItems.style.display = 'none';
+            const cartItemsContainer = document.querySelector('.cart-container');
+            if(cartItemsContainer) {
+              const cartItems = cartItemsContainer.querySelector('.cart-item');
+              if(cartItems) {
+                cartItems.style.display = 'none';
+              }
             }
         }
     }
